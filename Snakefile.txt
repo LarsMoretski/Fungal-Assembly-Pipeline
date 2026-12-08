@@ -1,0 +1,98 @@
+## Snakefile in pipelinetest/
+
+######## Small message to the user
+###############################################################################################
+## Author:       Lars Moret, Intern Mycologie
+## Date:         7-12-2026
+## Description:  Snakemake workflow for running the Fungal Assembly Pipeline. 
+##               Everything should be precompiled and ready to be used with run_snakemake.sbatch (using SLURM) 
+## Usage:        Again, evertyhing should be fine with using this command:
+##                  sbatch run_snakemake.sbatch
+##
+##
+## DO NOT CHANGE (unless you know what you're doing).
+## In short:
+## Each dir holds its own process; raw read files go in 00_Raw_Reads,
+## the next step trims these files, thus they go into 01_Trimmed.
+## 
+## If you dont know whether to pick the assembly from 02_Assemblies or
+## 03_Polished_Assemblies, go with the latter (or check 04_QC_Reports and eval yourself ;) )
+###############################################################################################
+## Location global config file, holds all of the params specifications
+configfile: "config.yaml"
+
+from scripts.detect_samples import detect_samples
+
+raw_read_dir = "00_Raw_Reads"
+trimmed_dir = "01_Trimmed"
+assembly_dir = "02_Assemblies"
+polishing_dir = "03_Polished_Assemblies"
+qc_dir = "04_QC_Reports" 
+script_dir = Path("scripts")
+
+
+## define all the scripts, 
+illumina_trimming_script = script_dir/"trim_illumina_read.sh"
+illumina_assembler_script = script_dir/"illumina_assembler.sh"
+
+
+## Discover sequencing reads
+VALID_ILLUMINA_READS, NANOPORE_READS, DISCOVERY_ERRORS = detect_samples(raw_read_dir)
+
+## Identify valid Illumina bins
+ILLUMINA_BINS = [
+    (sample, position, bin_id)
+    for sample, positions in VALID_ILLUMINA_READS.items()
+    for position, bins in positions.items()
+    for bin_id in bins]
+
+## Define final trimming outputs
+TRIMMED_READS = [
+    f"{trimmed_dir}/{sample}_S{position}_R{read}_{bin_id}_trimmed.fastq.gz"
+    for sample, position, bin_id in ILLUMINA_BINS
+    for read in ("1", "2")]
+
+rule all:
+    input:
+        TRIMMED_READS
+
+## Illumina read trimming
+rule run_illumina_trimming:
+    input:
+        r1=lambda wc: VALID_ILLUMINA_READS[wc.sample][wc.position][wc.bin_id]["1"],
+        r2=lambda wc: VALID_ILLUMINA_READS[wc.sample][wc.position][wc.bin_id]["2"]
+    output:
+        r1=f"{trimmed_dir}/{{sample}}_S{{position}}_R1_{{bin_id}}_trimmed.fastq.gz",
+        r2=f"{trimmed_dir}/{{sample}}_S{{position}}_R2_{{bin_id}}_trimmed.fastq.gz"
+    threads:
+        config["trimming_illumina"]["threads"]
+    conda:
+        "envs/trimming_env.yaml"
+    shell:
+        """
+        bash {illumina_trimming_script:q} {input.r1:q} \
+            {input.r2:q} \
+            {output.r1:q} \
+            {output.r2:q} \
+            {threads}
+        """
+
+
+rule run_illumina_assembly:
+    input:
+        r1=f"{trimmed_dir}/{{sample}}_S{{position}}_R1_{{bin_id}}_trimmed.fastq.gz",
+        r2=f"{trimmed_dir}/{{sample}}_S{{position}}_R2_{{bin_id}}_trimmed.fastq.gz"
+    output:
+        contigs=f"{assembly_dir}/{{sample}}_S{{position}}_bin{{bin_id}}_contigs.fasta",
+        scaffolds=f"{assembly_dir}/{{sample}}_S{{position}}_bin{{bin_id}}_scaffolds.fasta"
+    threads:
+        config["assembler_illumina"]["threads"]
+    resources:
+        mem_mb = config["assembler_illumina"]["memory"] * 1024
+
+    conda:
+        "envs/assembly_env.yaml"
+    shell:
+        """
+        bash {illumina_assembler_script:q} {input.r1:q} {input.r2:q} \
+        {output.contigs:q} {output.scaffolds:q} {threads} {config[assembler_illumina][memory]} """

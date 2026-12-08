@@ -1,0 +1,39 @@
+## General pipeline settings for the Fungal Assembly Pipeline
+general:
+  threads: 1
+  memory: 4
+
+## Read trimming
+trimming_illumina:
+  threads: 4 
+
+trimming_nanopore:
+  threads: 
+  memory:
+
+## Initial assembly:
+assembler_illumina:
+  threads: 6
+  memory: 12
+
+assembler_nanopore:
+  threads: 
+  memory:
+
+## Polisher:
+polisher_illumina:
+  threads: 
+  memory:
+
+polisher_nanopore:
+  threads: 
+  memory:
+
+## QC reports:
+read_qc_report:
+  threads: 
+  memory:
+
+assembly_qc_report:
+  threads: 
+  memory:
