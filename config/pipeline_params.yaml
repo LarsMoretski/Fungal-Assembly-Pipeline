@@ -1,0 +1,53 @@
+## This file holds the parameters (i.e. used threads and memory per process).
+##
+## THIS IS NOT FINISHED
+
+threads:
+  threads_fastp: 4
+  threads_spades: 12
+  threads_mapping: 4
+  threads_pilon: 4
+  threads_helixer: 2
+#  threads_chopper: 4
+#  threads_flye: 8
+#  threads_racon: 4
+#  threads_medaka: 4
+#  threads_fastqc: 2
+#  threads_multiqc: 2
+#  threads_nanocomp: 2
+#  threads_busco: 4
+#  threads_compleasm: 4
+#  threads_merqury: null
+#  threads_quast: null
+
+memory_gb:
+  memory_fastp: 4
+  memory_spades: 20
+  memory_mapping: 8
+  memory_pilon: 20
+  memory_helixer: 32
+#  memory_chopper: null
+#  memory_flye: null
+#  memory_racon: null
+#  memory_medaka: null
+#  memory_fastqc: null
+#  memory_multiqc: null
+#  memory_nanocomp: null
+#  memory_busco: null
+#  memory_compleasm: null
+#  memory_merqury: null
+#  memory_quast: null
+
+runtime_min:
+  default: 30
+  fastp: 60
+  fastqc: 60
+  assembly_time: 120
+  GPU_short: 20
+  GPU_long: 60
+
+queue:
+  default: "cpu-ood"
+  v100: "bio-gpu-v100"
+  m10: "bio-gpu-m10"
+  h100: "bio-gpu-h100"
