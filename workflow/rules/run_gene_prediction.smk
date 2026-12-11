@@ -1,8 +1,8 @@
 rule run_gene_prediction_helixer:
     input:
-        assembly = base_out_dir + "/03_Polished_Assemblies/{sample}_polished.fasta.gz"
+        assembly = polishing_dir + "/{sample}_polished.fasta.gz"
     output:
-        gff = ensure(f"{gene_prediction_dir}/{{sample}}.gff3", non_empty=True),
+        gff = gene_prediction_dir + "/{sample}.gff3"
     message:
         "Started ab initio gene prediction of {wildcards.sample} using Helixer"
     log:
@@ -14,7 +14,7 @@ rule run_gene_prediction_helixer:
     threads:
         pipeline_config["threads"]["threads_helixer"]    
     resources:
-        mem_mb = pipeline_config["mem_gb"]["GPU"],                                        #### Fill this in
+        mem_gb = pipeline_config["memory_gb"]["memory_helixer"],
         queue = pipeline_config["queue"]["h100"],
         runtime_min = pipeline_config["runtime_min"]["GPU_short"] 
     shell:

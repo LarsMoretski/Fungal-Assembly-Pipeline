@@ -1,4 +1,4 @@
-name: assembly_env
+name: spades_env
 channels:
   - bioconda
   - conda-forge
@@ -19,18 +19,16 @@ dependencies:
   - libgomp=16.2.0=he0feb66_7
   - liblzma=5.8.5=h7cc23a3_0
   - libmpdec=4.0.0=hb03c661_2
-  - libsqlite=3.54.1=h0737f62_101
+  - libsqlite=3.55.0=h0737f62_100
   - libstdcxx=16.2.0=h934c35e_7
   - libstdcxx-ng=16.2.0=hdf11a46_7
   - libuuid=2.42.4=hcfc3c73_1
   - libzlib=1.3.2=hc0fcb76_4
   - mpi=1.0=openmpi
   - ncurses=6.6=hdb14827_1
-  - openjdk=11.0.1=h516909a_1016
   - openmpi=4.1.6=hc5af2df_101
   - openssl=3.6.5=h781a0a9_0
   - pigz=2.8=h421ea60_2
-  - pilon=1.24=hdfd78af_0
   - pip=26.3=pyh145f28c_0
   - python=3.15.2=hbb36913_103_cp315
   - python_abi=3.15=9_cp315
@@ -39,4 +37,3 @@ dependencies:
   - tzdata=2026e=h5d301ff_0
   - zlib=1.3.2=hc0fcb76_4
   - zstd=1.6.0=h5c3369b_0
-prefix: /mnt/scratch_dir/moretl/conda/envs/assembly_env

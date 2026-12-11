@@ -1,0 +1,14 @@
+fastp:
+  trim_front1: 0
+  trim_tail1: 0
+  trim_front2: 0
+  trim_tail2: 0
+  average_qual: 0
+  length_required: 15
+spades:
+  cov_cutoff: 'off'
+pilon:
+  flank: 10
+  mindepth: 0
+helixer:
+  lineage : 'fungi'
