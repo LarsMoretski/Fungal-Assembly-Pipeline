@@ -38,8 +38,8 @@ rule run_illumina_polishing_pilon:
     message:
         "Started polishing the assembly {wildcards.sample} using Pilon"
     params:                                                                 
-        pilon_prefix = polishing_dir + "/.pilon_{sample}"
-        flank = tools_config["pilon"]["flank"]
+        pilon_prefix = polishing_dir + "/.pilon_{sample}",
+        flank = tools_config["pilon"]["flank"],
         mindepth = tools_config["pilon"]["mindepth"]
     conda:
         "../envs/polishing_illumina.yaml"                       ###needs pilon
