@@ -1,0 +1,4 @@
+input_dir: /mnt/scratch_dir/moretl/fungal_assembly_pipeline/pipelinetest/00_Raw_Reads
+output_dir: /mnt/scratch_dir/moretl/fungal_assembly_pipeline/pipelinetest/00_Raw_Reads
+use_conda: true
+use_singularity: true
