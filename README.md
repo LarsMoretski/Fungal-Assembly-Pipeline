@@ -75,7 +75,7 @@ ______________
 
 ______________
 # Acknowledgements & Noes:
-The Fungal-Assembly-Pipeline is a redesigned pipeline of the Juno Assembly, specifically designed for fungal assemblies (since the Juno Assembly pipeline is designed for bacteria).
+The Fungal-Assembly-Pipeline is a redesigned pipeline of the Juno Assembly (https://github.com/RIVM-bioinformatics/juno-assembly), specifically designed for fungal assemblies (since the Juno Assembly pipeline is designed for bacteria).
 The tools in this pipeline are not benchmarked, and as of 15-12-2026, only the Illumina workflow can be ran.
 
 - Post read trimming quality control, and Post assembly (after polishing) quality control will be added in the near future.
