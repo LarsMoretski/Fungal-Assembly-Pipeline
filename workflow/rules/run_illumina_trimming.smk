@@ -19,15 +19,27 @@ rule run_illumina_trimming:
     container:
         "docker://biocontainers/fastp:v0.20.1_cv1"
     threads:
-        pipeline_config["threads"]["threads_fastp"]
+        pipeline_config["threads"]["fastp"]
     resources:
-        mem_gb = pipeline_config["memory_gb"]["memory_fastp"],
-        queue = pipeline_config["queue"]["default"],
-        runtime_min = pipeline_config["runtime_min"]["fastp"]
+        mem_mb         = pipeline_config["memory_gb"]["fastp"] * 1024,
+        runtime        = pipeline_config["runtime_min"]["fastp"],
+        slurm_partition = pipeline_config["queue"]["default"]
     log:
-        base_out_dir + "/logs/trimming/{sample}.log"
+        base_out_dir + "/logs/trimming_{sample}.log"
     shell:
-        """
+        r"""
+        echo "Rule: run_illumina_trimming" >> {log}
+        echo "Sample: {wildcards.sample}" >> {log}
+        echo "Threads: {threads}" >> {log}
+        echo "Resources: mem_mb={resources.mem_mb}, runtime_min={resources.runtime}, queue={resources.slurm_partition}" >> {log}
+
+        echo "SLURM_JOB_ID: ${{SLURM_JOB_ID:-NA}}" >> {log}
+        echo "SLURM_JOB_NAME: ${{SLURM_JOB_NAME:-NA}}" >> {log}
+        echo "SLURM_JOB_PARTITION: ${{SLURM_JOB_PARTITION:-NA}}" >> {log}
+        echo "SLURM_CPUS_ON_NODE: ${{SLURM_CPUS_ON_NODE:-NA}}" >> {log}
+        echo "SLURM_MEM_PER_NODE: ${{SLURM_MEM_PER_NODE:-NA}}" >> {log}
+
+
         fastp -i {input.r1:q} -f {params.trim_front1} -t {params.trim_tail1} -o {output.r1:q} -I {input.r2:q} \
-        -F {params.trim_front2} -T {params.trim_tail2} -O {output.r2:q} -w {threads} -e {params.average_qual} --length_required {params.length_required} >{log:q} 2>&1
+        -F {params.trim_front2} -T {params.trim_tail2} -O {output.r2:q} -w {threads} -e {params.average_qual} --length_required {params.length_required} >> {log:q} 2>&1
         """

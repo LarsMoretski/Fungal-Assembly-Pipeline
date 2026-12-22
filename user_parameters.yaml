@@ -1,0 +1,6 @@
+input_dir: /mnt/scratch_dir/moretl/projects/test_audit_trail/00_Raw_Reads
+output_dir: /mnt/scratch_dir/moretl/projects/test_audit_trail/Pipeline_Results
+use_conda: true
+use_singularity: true
+number_of_parallel_jobs: 2
+sample_sheet: /mnt/scratch_dir/moretl/projects/test_audit_trail/Pipeline_Results/config/sample_sheet.yaml
