@@ -10,5 +10,6 @@ spades:
 pilon:
   flank: 10
   mindepth: 0
+  heap_gb: 16
 helixer:
   lineage : 'fungi'
