@@ -1,15 +1,13 @@
 # Fungal-Assembly-Pipeline
-________________
 
-### The Snakemake based pipeline for WGS _de novo_ assemblies. 
+### Snakemake based pipeline for WGS _de novo_ assemblies. 
 This pipeline contains workflow rules for:
   - Short read (Illumina) _de novo_ assemblies,
   - Long read (Nanopore) _de novo_ assemblies,
   - Hybrid (Illumina & Nanopore) _de novo_ assemblies.
 
-_________________________
 
-<img width="1650" height="4500" alt="Clonal pipeline" src="https://github.com/user-attachments/assets/8ee77aca-e04b-4ebf-a7ec-e5437840b47e" />
+<img width="2400" height="3264" alt="Clonal pipeline (1)" src="https://github.com/user-attachments/assets/376d49c5-d1b0-4045-973f-a37df149a8ec" />
 
 ____________________________
 # Installing the Fungal-Assembly-Pipeline:
@@ -28,6 +26,7 @@ input_dir: /mnt/scratch_dir/moretl/fungal_assembly_pipeline/pipelinetest/00_Raw_
 output_dir: /mnt/scratch_dir/moretl/fungal_assembly_pipeline/pipelinetest/00_Raw_Reads
 use_conda: true
 use_singularity: true
+number_of_parallel_jobs: int
 ```
 
 #### /config/tools_params.yaml:
@@ -50,32 +49,33 @@ these values can be changed, depending on the required necessities per rule.
 
 ```yaml
 threads:
-  threads_fastp: 1
-  threads_spades: 1
-  threads_mapping: 1
+  default: 1
+  fastp: 1
+  spades: 4
+  mapping: 4
+  pilon: 4
+  helixer: 6
+  busco: 4
+
 memory_gb:
-  memory_fastp: 4
-  memory_spades: 10
-  memory_mapping: 8
-untime_min:
+  default: 1
+  fastp: 4
+  spades: 10
+  mapping: 8
+  pilon: 22
+  helixer: 20
+  busco: 12
+
+runtime_min:
   default: 30
   fastp: 60
   fastqc: 60
-  assembly_time: 240
-  GPU_short: 20
-  GPU_long: 60
-queue:
-  default: "cpu-ood"
-  v100: "bio-gpu-v100"
-  m10: "bio-gpu-m10"
-  h100: "bio-gpu-h100"
+  spades: 600
+  etc ... 
 ```
 ______________
 # Output:
 
 ______________
-# Acknowledgements & Noes:
+# Acknowledgements:
 The Fungal-Assembly-Pipeline is a redesigned pipeline of the Juno Assembly (https://github.com/RIVM-bioinformatics/juno-assembly), specifically designed for fungal assemblies (since the Juno Assembly pipeline is designed for bacteria).
-The tools in this pipeline are not benchmarked, and as of 15-12-2026, only the Illumina workflow can be ran.
-
-- Post read trimming quality control, and Post assembly (after polishing) quality control will be added in the near future.
