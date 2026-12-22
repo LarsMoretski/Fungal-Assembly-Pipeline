@@ -11,13 +11,14 @@ LANE_PATTERN = re.compile(
     r"^(?P<isolate>.+?)_S(?P<position>\d+)_"
     r"R(?P<read>[12])_(?P<bin>\d+)\.(?:fastq|fq)(?:\.gz)?$",
     re.IGNORECASE)
+
 SIMPLE_PATTERN = re.compile(r"^(?P<sample>.+?)_R(?P<read>[12])\.(?:fastq|fq)(?:\.gz)?$", re.IGNORECASE,)
 FASTQ_SUFFIXES = (".fastq", ".fastq.gz", ".fq", ".fq.gz")
 
 
 def detect_samples(input_dir):
     """Find FASTQ files and group them into R1/R2 pairs.
-    Returns:
+    Returns:a
         samples: Dictionary containing detected read files.
         errors: List of discovery errors.
     """
@@ -115,7 +116,6 @@ def discover_and_write(input_dir, output_path):
     """Run discovery, validation and sample-sheet generation."""
     pair_files, errors = detect_samples(input_dir)
     samples = validate_samples(pair_files, errors)
-
     sample_sheet = write_sample_sheet(samples, output_path)
 
     return samples, sample_sheet
